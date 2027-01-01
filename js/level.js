@@ -6,9 +6,13 @@ const DING={
  auto:{b:[[.1,4.6,.86],[1.55,3.35,1.4]]},van:{b:[[0,3.9,1.85],[3.9,5.1,1.02]]},muell:{b:[[0,2.1,1.2]]},container0:{b:[[0,6,1.85]]},container1:{b:[[0,6,1.85]]},container2:{b:[[0,6,1.85]]},
  stand:{b:[[-.1,3.35,1.78]],ew:1},geruest:{b:[[0,3.8,1.85]],ew:1},klotz:{b:[[0,2.1,1.2]]},kamin:{b:[[0,1.2,1.64]]},saeule:{b:[[0,4.4,.92]]},block:{b:[[.05,1.9,1.03]]},
  schrott:{b:[[.1,4.75,3.05]]},
- // Kletterhäuser: Decks sind von unten durchlässig; lt = Leitern [x, unten, oben, Art] Art 1=abgebrochen 2=bricht hinter Rob ab
- front1:{b:[[0,10,3.35],[-.1,10.1,6.82]],ew:1,vorn:1,lt:[[.55,0,3.35,2],[9,3.35,6.82,0]]},front1k:{im:'front1',b:[[0,10,3.35],[-.1,10.1,6.82]],ew:1,vorn:1,lt:[[.55,1.3,3.35,1],[9,3.35,6.82,0]]},front2:{b:[[0,12,3.35]],ew:1,vorn:1,lt:[[.5,1.25,3.35,1]]},front3:{b:[[0,11,3.35],[-.1,11.1,6.6]],ew:1,vorn:1,lt:[[.55,0,3.35,2],[10.2,3.35,6.6,0]]},front6:{b:[[0,11,3.35]],ew:1,vorn:1,lt:[[.55,1.3,3.35,1]]},
- aufbau:{b:[[0,7,3.4]],lt:[[-.42,1.2,3.4,1]]},buehne:{b:[[0,10,3.35]],ew:1,vorn:1,lt:[[.75,0,3.35,2]]},kreuzstein:{b:[],halt:1},laterne:{b:[],licht:[.5,3.25,'ffb45a',230],hinten:1},mast:{b:[],licht:[1.72,4.85,'ffc27a',250],hinten:1}};
+ // Häuser zum Hochspringen: Decks sind von unten durchlässig; st = Tritte [Ding, x, Höhe der Unterkante, Kennung]
+ klima:{b:[[0,1.15,.64]],ew:1,tritt:1},brett:{b:[[0,1.9,.09]],ew:1,tritt:1},holzstapel:{b:[[0,2.06,1.17]]},regal:{b:[[0,1.6,2.3]],ew:1,tritt:1},
+ front1:{b:[[0,10,3.35],[-.1,10.1,6.82]],ew:1,vorn:1,st:[['muell',-2.2,0,'start'],['klima',.35,1.72],['klima',4.55,4.1,'w'],['klima',6.6,5.2,'w']]},
+ front2:{b:[[0,12,3.35]],ew:1,vorn:1,st:[['holzstapel',-2.2,0,'start'],['brett',.35,2.2]]},
+ front3:{b:[[0,11,3.35],[-.1,11.1,6.6]],ew:1,vorn:1,st:[['holzstapel',-2.2,0,'start'],['klima',.2,1.72],['klima',3.7,4.0,'w'],['klima',5.9,5.05,'w']]},
+ front6:{b:[[0,11,3.35]],ew:1,vorn:1,st:[['block',-2.2,0,'start'],['brett',.35,2.15]]},
+ aufbau:{b:[[0,7,3.4]],st:[['klotz',-3.1,0,'start'],['klima',-1.2,1.74]]},buehne:{b:[[0,10,3.35]],ew:1,vorn:1,st:[['muell',-4.0,0,'start'],['regal',-1.75,0]]},kreuzstein:{b:[],halt:1},laterne:{b:[],licht:[.5,3.25,'ffb45a',230],hinten:1},mast:{b:[],licht:[1.72,4.85,'ffc27a',250],hinten:1}};
 const LEVEL=[
 {name:'Blutmeile',sub:'Die Erde reißt auf',musik:'blutmeile',himmel:'h1',fern:'f1',mitte:'m1',boden:'b1',nah:['a_diner','a_kino','a_hotel','a_ruine','a_pfand','a_tanke','a_ziegelruine'],luecke:[1.4,4.5],ton:[1,.94,.89],bodenton:[1.05,.98,.95],glut:'ff6a1c',arten:{a:['wander','wald'],b:['grab'],c:['flur']},boss:['schlachter','flur','Der Schlachter',150],lampe:'mast',staub:'ffb46a',haeng:0,
  text:['Ein Jahr lang war Ruhe. Die Pumpgun hing am Kreuz auf dem Friedhof. Dann hat sich die Erde bewegt.','Jetzt reißt mitten in der Stadt der Boden auf, und aus jedem Riss kommen sie wieder heraus.'],ziel:'Schlag dich durch die Blutmeile. Am Ende wartet der Schlachter.',
@@ -17,7 +21,7 @@ const LEVEL=[
  [13,{d:[['auto',4]],w:[[1,'a9r','a11r']],b:[['patronen',6.2,1.4]]}],
  [14,{l:[[5,6.8]],d:[['kiste',10],['kiste',11,0],['kiste',10.5,1]],w:[[2,'a10r'],[8,'a8r','b10r']]}],
  [13,{d:[['fass_rot',6],['sperre',9]],w:[[1,'a8r','a9r','a10r']],b:[['weihwasser',11.5,0]]}],
- [19,{d:[['front1k',4],['fass_rot',11]],w:[[2,'a8r','a9r','a10r','b11r'],[8,'a7r','a-6l','a8r']],b:[['patronen',10,3.35],['weihwasser',8,6.82]]}],
+ [19,{d:[['front1',4],['fass_rot',11]],w:[[2,'a8r','a9r','a10r','b11r'],[8,'a7r','a-6l','a8r']],b:[['patronen',10,3.35],['weihwasser',8,6.82]]}],
  [13,{d:[['kreuzstein',2],['van',6]],w:[[3,'b9r','a11r'],[8,'a6l','a8r']],b:[['med',7.5,1.85]]}],
  [15,{l:[[4,6],[10,12]],w:[[1,'g3','a10r'],[7,'b9r','b11r']]}],
  [14,{d:[['muell',4],['fass_rot',8.2],['fass',9]],w:[[1,'a7r','a8r','g5'],[7,'f3','f6','a9r']]}],
@@ -110,10 +114,10 @@ const LEVEL=[
  inh.forEach((q,i)=>z.push([i<7?13.1:13,{zug:i==0?1:0,s:[[0,i<7?11.9:40,0]],...q}]));LEVEL[4].teile.push(...z)}
 // Abschnitte zu einem fertigen Level zusammenrechnen
 function baueLevel(i){const L=LEVEL[i],o={dinge:[],loecher:[],wellen:[],beute:[],segs:[],last:[],bruecke:[],rolle:[],kreuze:[],zug:0};let x=0;
- for(const[len,t]of L.teile){if(t.zug)o.zug=x;for(const[k,a,lv=0,z=0]of t.d||[])o.dinge.push([k,x+a,lv,z]);for(const[a,b]of t.l||[])o.loecher.push([x+a,x+b]);for(const w of t.w||[])o.wellen.push([x+w[0],...w.slice(1)]);for(const[k,a,z]of t.b||[])o.beute.push([k,x+a,z]);for(const[a,b,h]of t.s||[])o.segs.push([x+a,x+b,h]);for(const[a,w]of t.last||[])o.last.push([x+a,w]);for(const[a,b]of t.bruecke||[])o.bruecke.push([x+a,x+b]);if(t.rolle)o.rolle.push([x+t.rolle[0],t.rolle[1]]);x+=len}
+ for(const[len,t]of L.teile){if(t.zug)o.zug=x;for(const[k,a,lv=0,z=0]of t.d||[]){o.dinge.push([k,x+a,lv,z]);for(const[q,b,h,f]of DING[k].st||[]){o.dinge.push([q,x+a+b,0,h,f]);o.kreuze.push([x+a+b+DING[q].b[0][1]/2,h+DING[q].b[0][2]+.5])}}for(const[a,b]of t.l||[])o.loecher.push([x+a,x+b]);for(const w of t.w||[])o.wellen.push([x+w[0],...w.slice(1)]);for(const[k,a,z]of t.b||[])o.beute.push([k,x+a,z]);for(const[a,b,h]of t.s||[])o.segs.push([x+a,x+b,h]);for(const[a,w]of t.last||[])o.last.push([x+a,w]);for(const[a,b]of t.bruecke||[])o.bruecke.push([x+a,x+b]);if(t.rolle)o.rolle.push([x+t.rolle[0],t.rolle[1]]);x+=len}
  o.len=x+13;o.arena=x+1;
  // Silberkreuze: Bögen über Löcher, Reihen auf freier Strecke und auf Plattformen
- const frei=(a,b)=>!o.loecher.some(([p,q])=>b>p-.6&&a<q+.6)&&!o.dinge.some(([k,p])=>{if(DING[k].vorn)return false;const w=(DING[k].b[0]||[0,1])[1];return b>p-.5&&a<p+w+.5});
+ const frei=(a,b)=>!o.loecher.some(([p,q])=>b>p-.6&&a<q+.6)&&!o.dinge.some(([k,p])=>{if(DING[k].vorn||DING[k].tritt)return false;const w=(DING[k].b[0]||[0,1])[1];return b>p-.5&&a<p+w+.5});
  const luecken=o.segs.length?o.segs.slice(1).map((s,j)=>[o.segs[j][1],s[0],Math.max(s[2],o.segs[j][2])]).filter(s=>s[1]-s[0]>1.4&&s[1]-s[0]<3):o.loecher.filter(([a,b])=>b-a<3).map(q=>[...q,0]);
  for(const[a,b,h]of luecken)for(let j=0;j<3;j++)o.kreuze.push([a+(b-a)*(.1+.4*j),(h||0)+[1.5,1.95,1.5][j],1]);
  for(const[k,p]of o.dinge){const q=DING[k].b[0];if(q&&q[1]-q[0]>3&&q[2]>.9&&k!='auto')for(let j=0;j<3;j++)o.kreuze.push([p+q[0]+.8+j*((q[1]-q[0]-1.6)/2),q[2]+.55]);if(DING[k].vorn)for(const Q of DING[k].b.slice(1))for(let j=0;j<5;j++)o.kreuze.push([p+2+j*1.3,Q[2]+.55])}

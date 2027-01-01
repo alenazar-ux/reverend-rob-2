@@ -118,7 +118,7 @@ def gelaender(B,x0,x1,z,m,y=-.08,h=1.0):
 @S('front1',115,'neutral',.10,40,1.5)
 def _(B,R):
     w=10
-    def ex(B,R,x0,x1,H,eg,og): laden(B,R,x0+.3,x1-.3,eg-.1,'AUTOTEILE KRAUSE','farbe:23404a:.62',an='warm',schild='weiss',sf='ArchivoBlack-Regular.ttf',tuer=.5); klima(B,5.1,eg+.9)
+    def ex(B,R,x0,x1,H,eg,og): laden(B,R,x0+.3,x1-.3,eg-.1,'AUTOTEILE KRAUSE','farbe:23404a:.62',an='warm',schild='weiss',sf='ArchivoBlack-Regular.ttf',tuer=.5)
     H=haus(B,R,0,w,1,eg=3.35,og=2.9,tiefe=3,wand='brick:84432f',erd='laden',achsen=4,extra=[ex],lichter=.5,fst='schieb'); deck(B,0,w,3.35); return(-.3,w+.8,-.05,H+.45)
 @S('front2',105,'neutral',.10,40,1.5)
 def _(B,R): # Stadtmauer mit Wehrgang
@@ -153,8 +153,21 @@ def wrack(B,x,z,m):
 @S('schrott',120,'neutral',.12)
 def _(B,R): # drei aufeinander gestapelte Wracks
     [wrack(B,dx,i*.97,f'farbe:{c}:.5') for i,(c,dx) in enumerate((('7a2c20',0),('8a7a3a',.25),('4a5a5c',-.05)))]; return(-.2,5.1,-.03,3.25)
-@S('leiter',130,'neutral',.10)
-def _(B,R): m='farbe:7a827c:.56'; [B.box(m,a,a+.05,-.04,.04,0,3.6) for a in(0,.5)]; [B.box(m,.03,.52,-.02,.02,i*.3+.12,i*.3+.155) for i in range(12)]; return(-.03,.6,0,3.6)
+# ---------- Tritte: Gegenstände, über die Rob auf Häuser springt ----------
+@S('klima',170,'neutral',.14)
+def _(B,R):
+    m='farbe:b9b6ac:.60'; B.box(m,0,1.15,0,.62,0,.62); B.rad('dunkel',.42,-.015,0,.31,.25,26); [B.rad('farbe:6a6a62:.6',.42,-.035,-.015,.31,q,26,q-.02) for q in(.25,.17,.09)]; B.box('farbe:6a6a62:.6',.17,.67,-.035,-.01,.3,.32); [B.box('farbe:7d7b74:.7',.76,1.08,-.02,0,.12+i*.08,.15+i*.08) for i in range(6)]; B.box(m,-.03,1.18,-.03,.65,.6,.64)
+    [B.prism('farbe:30302e:.6',[(a,0),(a+.06,0),(a+.06,-.3),(a,-.06)],0,.5) for a in(.12,.95)]; return(-.05,1.35,-.32,.68)
+@S('brett',150,'neutral',.14)
+def _(B,R): h='holz:8a623a'; [B.box(h+':q',0,1.9,i*.26,.24+i*.26,0,.09) for i in range(3)]; [B.rohr('holz:5a3c24',(a,.05,-.02),(a+(.28 if a<1 else -.28),.6,-.55),.045) for a in(.2,1.7)]; B.box('holz:5a3c24:q',.02,1.88,-.03,.02,-.06,.03); return(-.05,2.1,-.6,.12)
+@S('holzstapel',150,'neutral',.14)
+def _(B,R):
+    for i in range(5): z=i*.235; [B.box('holz:5f4026',a,a+.16,0,1,z,z+.08) for a in(.1,.95,1.8)]; [B.box('holz:a07444:q',0,2.06,.02+j*.26,.24+j*.26,z+.085,z+.225) for j in range(4)]
+    return(-.05,2.3,-.02,1.2)
+@S('regal',150,'neutral',.14)
+def _(B,R):
+    m='farbe:5c6a72:.57'; [B.box(m,a,a+.07,y,y+.07,0,2.24) for a in(0,1.53) for y in(0,.75)]; [B.box(m,0,1.6,0,.82,z,z+.06) for z in(.12,.85,1.55,2.22)]; B.box(m,-.03,1.63,-.03,.85,2.24,2.3)
+    B.box('holz:a87444:q',.12,.72,.1,.6,.18,.66); B.box('farbe:8a2318:.62',.85,1.45,.1,.6,.18,.58); B.box('farbe:b88a1e:.6',.2,.95,.1,.6,.91,1.26); [B.zyl('farbe:3b565c:.56',1.15+i*.25,.3,.91,1.3,.1,n=14) for i in range(2)]; B.box('holz:8f6a40:q',.15,.8,.1,.6,1.61,2.05); return(-.06,1.82,-.02,2.34)
 @S('dachkante',110,'neon',0,40,2)
 def _(B,R):
     w=6; m='brick:5d3a3c'; B.wand(m,-1,w+1,-4,0,[(a-.6,a+.6,-3.1,-1.2) for a in(1.5,4.5)],0,.3); gesims(B,'stein:8a8090:3',-1.1,w+1.1,-.42,.3,.42)
